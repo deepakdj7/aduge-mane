@@ -1,0 +1,46 @@
+<div class="setup">
+  <div class="card">
+    <h1 class="title">Choose where recipes live</h1>
+    <p class="lead">
+      Aduge Mane keeps your recipes in a <strong>single JSON file</strong> on your computer. Pick that file once; the app
+      will read and write it from then on. Back it up by copying <code>recipes.json</code> to Google Drive or another
+      folder whenever you like.
+    </p>
+
+    @if (storage.pendingPermissionHandle(); as _) {
+      <div class="panel reconnect">
+        <p>
+          Allow access again to your file
+          @if (storage.activeFileName(); as name) {
+            <strong>“{{ name }}”</strong>
+          }
+        </p>
+        <div class="actions">
+          <button type="button" class="btn primary" (click)="grantAccess()">Allow read &amp; write</button>
+          <button type="button" class="btn ghost" (click)="chooseDifferentFile()">Use a different file instead</button>
+        </div>
+      </div>
+    } @else if (supportsFilePickers()) {
+      <div class="panel">
+        <div class="actions stacked">
+          <button type="button" class="btn primary" (click)="openExisting()">Open existing file…</button>
+          <button type="button" class="btn secondary" (click)="createNew()">Create new recipes.json…</button>
+        </div>
+        <p class="hint">
+          Tip: save in a synced folder if you like, or copy the file to Drive manually after changes.
+        </p>
+        <!-- <button type="button" class="linkish" (click)="chooseBrowserOnly()"> -->
+          <!-- Use browser-only storage instead (no file on disk — harder to back up) -->
+        <!-- </button> -->
+      </div>
+    } @else {
+      <div class="panel warn">
+        <p>
+          This browser does not support choosing a file on disk (use <strong>Chrome</strong> or <strong>Edge</strong> on
+          desktop for full file storage).
+        </p>
+        <button type="button" class="btn primary" (click)="chooseBrowserOnly()">Continue with browser storage</button>
+      </div>
+    }
+  </div>
+</div>

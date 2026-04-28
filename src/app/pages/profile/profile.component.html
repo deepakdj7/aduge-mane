@@ -1,0 +1,60 @@
+<div class="profile">
+  <header class="profile__header">
+    <div class="avatar" aria-hidden="true">{{ chef.initials() }}</div>
+    <h1 class="profile__title">Profile</h1>
+  </header>
+
+  <section class="card">
+    <label class="field">
+      <span class="field__label">Your name</span>
+      <input
+        type="text"
+        class="field__input"
+        [(ngModel)]="nameDraft"
+        (blur)="saveName()"
+        (keydown.enter)="saveName()"
+        autocomplete="name"
+      />
+    </label>
+    <p class="hint">Shown in “Hello” on Home. Saved on this device only (browser or PWA).</p>
+    @if (saving()) {
+      <p class="saved-toast">Name saved</p>
+    }
+  </section>
+
+  <section class="card card--muted">
+    <h2 class="card__h">Recipe storage</h2>
+    @let loc = storage.recipesJsonLocationInfo();
+    <p class="storage-path__label">Recipes JSON</p>
+    <p class="storage-path__value">
+      <code>{{ loc.primary }}</code>
+    </p>
+    <p class="card__small">{{ loc.secondary }}</p>
+    <p class="card__small card__small--gap">{{ storage.backupInstructions() }}</p>
+  </section>
+
+  <section class="card">
+    <h2 class="card__h">Theme color</h2>
+    <p class="hint">Accent color for buttons, nav, and highlights. Stored in localStorage on this device.</p>
+    <div class="theme-grid" role="radiogroup" aria-label="Theme color">
+      @for (p of themePresets; track p.id) {
+        <button
+          type="button"
+          class="theme-chip"
+          [class.theme-chip--active]="theme.isActive(p.id)"
+          (click)="selectTheme(p.id)"
+          [attr.aria-checked]="theme.isActive(p.id)"
+          role="radio"
+        >
+          <span class="theme-chip__swatch" [style.background-color]="p.metaThemeColor"></span>
+          <span class="theme-chip__label">{{ p.label }}</span>
+        </button>
+      }
+    </div>
+    @if (themeSaved()) {
+      <p class="saved-toast">Theme saved</p>
+    }
+  </section>
+
+  <p class="foot">Aduge Mane · personal cookbook</p>
+</div>

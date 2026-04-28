@@ -1,0 +1,158 @@
+<div class="home">
+  @if (!compact()) {
+    <header class="hero-head">
+      <div class="hero-head__text">
+        <p class="hello">Hello, {{ chef.displayName() }}</p>
+        <h1 class="headline">Let's Get Cooking!</h1>
+      </div>
+      <a routerLink="/profile" class="hero-head__avatar" [attr.aria-label]="'Profile: ' + chef.displayName()">
+        {{ chef.initials() }}
+      </a>
+    </header>
+  } @else {
+    <header class="hero-head hero-head--compact">
+      <h1 class="headline headline--solo">Search</h1>
+      <a routerLink="/profile" class="hero-head__avatar" [attr.aria-label]="'Profile: ' + chef.displayName()">
+        {{ chef.initials() }}
+      </a>
+    </header>
+  }
+
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+    </span>
+    <input
+      #searchInput
+      type="search"
+      placeholder="Search recipes, ingredients…"
+      class="search-field"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+    <!-- <button type="button" class="search-filter" aria-label="Jump to categories" (click)="scrollCategoriesIntoView()"> -->
+      <!-- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> -->
+        <!-- <path d="M4 6h16M8 12h12M11 18h6" /> -->
+      <!-- </svg> -->
+    <!-- </button> -->
+  </div>
+
+  <div class="cat-scroll">
+    <div class="cat-scroll__strip">
+      @for (tile of mealTiles; track tile.key) {
+        <button
+          type="button"
+          class="cat-tile"
+          [class.cat-tile--active]="isMealActive(tile.key)"
+          (click)="setMealFilter(tile.key)"
+        >
+          <span class="cat-tile__icon">{{ tile.emoji }}</span>
+          <span class="cat-tile__label">{{ tile.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (filtered().length === 0 && storage.recipes().length === 0) {
+    <div class="empty huge">
+      <span class="empty-icon" aria-hidden="true">🍳</span>
+      <p class="empty-title">Your cookbook is empty</p>
+      <p class="empty-sub">Add a recipe with the + button below.</p>
+      <button type="button" class="btn-secondary" (click)="addRecipe()">Add recipe</button>
+    </div>
+  } @else if (filtered().length === 0) {
+    <p class="empty soft">No recipes match filters</p>
+  } @else {
+    @if (!compact() && featured().length > 0) {
+      <div class="section-label">
+        <h2 class="section-label__title">Recommendations</h2>
+      </div>
+      <div class="carousel">
+        <div class="carousel__track carousel__track--tall carousel__track--compact">
+          <div class="carousel__strip">
+            @for (r of featured(); track r.id) {
+              <article class="feat-card feat-card--tall feat-card--compact" (click)="openRecipe(r.id)">
+                <div class="feat-card__img-wrap">
+                  <img [src]="img(r)" [alt]="r.title" loading="lazy" />
+                </div>
+                <div class="feat-card__body">
+                  <h3 class="feat-card__title">{{ r.title }}</h3>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (!compact() && weekPicks().length > 0) {
+      <div class="section-label">
+        <h2 class="section-label__title">Recipes of the week</h2>
+      </div>
+      <div class="carousel">
+        <div class="carousel__track carousel__track--tall carousel__track--compact">
+          <div class="carousel__strip">
+            @for (r of weekPicks(); track r.id) {
+              <article class="feat-card feat-card--tall feat-card--compact" (click)="openRecipe(r.id)">
+                <div class="feat-card__img-wrap">
+                  <img [src]="img(r)" [alt]="r.title" loading="lazy" />
+                </div>
+                <div class="feat-card__body">
+                  <h3 class="feat-card__title">{{ r.title }}</h3>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (compact()) {
+      <div class="section-label">
+        <h2 class="section-label__title">Results</h2>
+      </div>
+    }
+
+    @for (sec of sections(); track sec[0]) {
+      <div class="section-head">
+        <h2>{{ sec[0] }}</h2>
+        <span class="view-all">See all</span>
+      </div>
+      @for (r of sec[1]; track r.id) {
+        <div class="row-card">
+          <div class="row-card__main">
+            <div class="row-card__tap" (click)="openRecipe(r.id)">
+              <div class="row-card__thumb-wrap">
+                <img class="row-card__thumb" [src]="img(r)" alt="" width="56" height="56" loading="lazy" />
+              </div>
+              <div class="row-card__text">
+                <h3>{{ r.title }}</h3>
+                <p class="meta">★ {{ r.rating }} · {{ r.cookTimeMinutes }} min · {{ labelFor(r) }}</p>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="row-actions__btn" aria-label="Edit recipe" (click)="editRecipe(r.id, $event)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+              <button type="button" class="row-actions__btn row-actions__btn--danger" aria-label="Delete recipe" (click)="deleteRecipe(r, $event)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <line x1="10" x2="10" y1="11" y2="17" />
+                  <line x1="14" x2="14" y1="11" y2="17" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  }
+</div>

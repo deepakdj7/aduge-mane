@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Aduge Mane">
+  <defs>
+    <linearGradient id="am-bg" x1="96" y1="64" x2="416" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E85D35"/>
+      <stop offset="1" stop-color="#C94A28"/>
+    </linearGradient>
+    <radialGradient id="am-glow" cx="28%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#FFB84D" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#FFB84D" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E85D35" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="am-card-shadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2c2826" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <!-- Full-bleed background (maskable safe: keep key art inside ~central 80%) -->
+  <rect width="512" height="512" fill="url(#am-bg)"/>
+  <rect width="512" height="512" fill="url(#am-glow)"/>
+  <!-- Recipe card (rounded like app surfaces) -->
+  <g filter="url(#am-card-shadow)">
+    <rect x="116" y="122" width="280" height="268" rx="36" fill="#FFF7F2"/>
+  </g>
+  <!-- Ingredient lines -->
+  <g opacity="0.95">
+    <rect x="152" y="182" width="208" height="18" rx="9" fill="#E85D35"/>
+    <rect x="152" y="222" width="168" height="18" rx="9" fill="#C94A28" opacity="0.55"/>
+    <rect x="152" y="262" width="188" height="18" rx="9" fill="#C94A28" opacity="0.42"/>
+    <rect x="152" y="302" width="128" height="18" rx="9" fill="#C94A28" opacity="0.32"/>
+  </g>
+  <!-- Accent dot (warm highlight, within safe zone) -->
+  <circle cx="348" cy="328" r="40" fill="#FFB84D"/>
+</svg>

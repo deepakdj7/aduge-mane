@@ -1,0 +1,58 @@
+# Dependencies
+/node_modules
+
+# Build output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Angular cache
+/.angular/cache
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.log
+
+# Environment and secrets
+.env
+.env.*.local
+.env.local
+
+# Tests / coverage
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# Optional npm
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Misc
+*.swp
+*.swo
+*~

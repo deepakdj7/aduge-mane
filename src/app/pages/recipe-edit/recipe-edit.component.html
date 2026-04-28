@@ -1,0 +1,94 @@
+<div class="edit">
+  <header class="edit-bar">
+    <button type="button" class="ghost" (click)="cancel()">Cancel</button>
+    <h1>{{ isNew ? 'Add recipe' : 'Edit recipe' }}</h1>
+    <button type="submit" class="ghost ghost--save" form="recipe-form">Save</button>
+  </header>
+
+  <form id="recipe-form" class="form" (ngSubmit)="save()">
+    <label>
+      Title
+      <input name="title" [(ngModel)]="title" required />
+    </label>
+
+    <label>
+      Template (Recipe Book)
+      <select name="recipeKind" [(ngModel)]="recipeKind">
+        @for (k of kinds; track k) {
+          <option [value]="k">{{ k }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      List group (home)
+      <select name="category" [(ngModel)]="category">
+        @for (g of groups; track g) {
+          <option [value]="g">{{ g }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Tags (comma separated)
+      <input name="tags" [(ngModel)]="tagsStr" placeholder="Traditional, Festival" />
+    </label>
+
+    <label>
+      Serving (one line)
+      <input name="yield" [(ngModel)]="yieldText" placeholder="Serving: ~35 pieces" />
+    </label>
+
+    <label>
+      Tips (optional)
+      <textarea name="tips" [(ngModel)]="tips" rows="3"></textarea>
+    </label>
+
+    <label>
+      Image URL (optional)
+      <input name="imageUrl" [(ngModel)]="imageUrl" type="url" />
+    </label>
+
+    <label>
+      Bundled image path (optional)
+      <input name="imageAsset" [(ngModel)]="imageAsset" placeholder="recipes/photo.png" />
+    </label>
+
+    <label>
+      Time (min)
+      <input name="cook" type="number" min="1" [(ngModel)]="cookTime" />
+    </label>
+
+    <label class="rating-field">
+      Rating
+      <input
+        name="rating"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        max="5"
+        step="0.1"
+        [(ngModel)]="rating"
+        placeholder="e.g. 4.5"
+        aria-describedby="rating-hint"
+      />
+      <span id="rating-hint" class="field-hint">Enter a number from 0 to 5 (decimals allowed).</span>
+    </label>
+
+    <label>
+      Servings (optional)
+      <input name="serv" [(ngModel)]="servings" placeholder="e.g. 4 or ~35 pieces" />
+    </label>
+
+    <label>
+      Ingredients (one per line)
+      <textarea name="ing" [(ngModel)]="ingredientsStr" rows="6"></textarea>
+    </label>
+
+    <label>
+      Steps (one per line)
+      <textarea name="steps" [(ngModel)]="stepsStr" rows="8"></textarea>
+    </label>
+
+  </form>
+</div>

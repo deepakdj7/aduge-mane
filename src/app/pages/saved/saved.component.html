@@ -1,0 +1,56 @@
+<div class="saved">
+  <header class="saved__header">
+    <div class="saved__header-row">
+      <div class="saved__titles">
+        <h1 class="saved__title">Favourites</h1>
+        <p class="saved__sub">Recipes you’ve saved with a tap</p>
+      </div>
+      <a routerLink="/profile" class="saved__avatar" [attr.aria-label]="'Profile: ' + chef.displayName()">
+        {{ chef.initials() }}
+      </a>
+    </div>
+  </header>
+
+  @if (savedRecipes().length === 0) {
+    <div class="empty">
+      <span class="empty__icon" aria-hidden="true">♡</span>
+      <p class="empty__title">No favourites yet</p>
+      <p class="empty__text">Open a recipe and tap the heart to add it here.</p>
+    </div>
+  } @else {
+    @if (featuredSaved().length > 0) {
+      <div class="carousel">
+        <div class="carousel__track">
+          @for (r of featuredSaved(); track r.id) {
+            <article class="feat-card" (click)="openRecipe(r.id)">
+              <div class="feat-card__img-wrap">
+                <img [src]="img(r)" [alt]="r.title" loading="lazy" />
+              </div>
+              <div class="feat-card__body">
+                <h3 class="feat-card__title">{{ r.title }}</h3>
+                <p class="feat-card__by">By {{ chef.displayName() }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
+
+    @for (sec of sections(); track sec[0]) {
+      <div class="section-head">
+        <h2>{{ sec[0] }}</h2>
+        <span class="see-all">See all</span>
+      </div>
+      <div class="grid">
+        @for (r of sec[1]; track r.id) {
+          <button type="button" class="grid-card" (click)="openRecipe(r.id)">
+            <div class="grid-card__img">
+              <img [src]="img(r)" alt="" loading="lazy" />
+            </div>
+            <span class="grid-card__title">{{ r.title }}</span>
+          </button>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,12 @@
+@if (storage.bootstrapState() === 'loading') {
+  <div class="boot-screen" aria-busy="true">
+    <p class="boot-text">Loading recipes…</p>
+  </div>
+} @else if (storage.bootstrapState() === 'pick_file') {
+  <am-storage-setup />
+} @else {
+  <router-outlet />
+  @if (toast.message(); as t) {
+    <button type="button" class="snack" (click)="toast.dismiss()">{{ t.text }}</button>
+  }
+}

@@ -1,0 +1,50 @@
+<div class="welcome">
+  <div class="hero" aria-hidden="true">
+    <svg
+      class="hero-art"
+      viewBox="0 0 1024 640"
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label="Aduge Mane"
+    >
+      <defs>
+        <linearGradient id="hero-bg" x1="96" y1="64" x2="928" y2="576" gradientUnits="userSpaceOnUse">
+          <stop stop-color="var(--am-primary)" />
+          <stop offset="1" stop-color="var(--am-primary-dark)" />
+        </linearGradient>
+        <radialGradient id="hero-glow" cx="28%" cy="22%" r="58%">
+          <stop offset="0%" stop-color="var(--am-accent)" stop-opacity="0.42" />
+          <stop offset="55%" stop-color="var(--am-accent)" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="var(--am-primary)" stop-opacity="0" />
+        </radialGradient>
+        <filter id="hero-card-shadow" x="-12%" y="-12%" width="124%" height="124%">
+          <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2c2826" flood-opacity="0.2" />
+        </filter>
+      </defs>
+
+      <!-- Same full-bleed treatment as app icon, theme-aware -->
+      <rect width="1024" height="640" fill="url(#hero-bg)" />
+      <rect width="1024" height="640" fill="url(#hero-glow)" />
+
+      <!-- Exact icon artwork (512×512), scaled to fit hero height — matches public/icons/icon.svg -->
+      <g transform="translate(192 0) scale(1.25)">
+        <g filter="url(#hero-card-shadow)">
+          <rect x="116" y="122" width="280" height="268" rx="36" fill="var(--am-bg)" />
+        </g>
+        <g opacity="0.95">
+          <rect x="152" y="182" width="208" height="18" rx="9" fill="var(--am-primary)" />
+          <rect x="152" y="222" width="168" height="18" rx="9" fill="var(--am-primary-dark)" opacity="0.55" />
+          <rect x="152" y="262" width="188" height="18" rx="9" fill="var(--am-primary-dark)" opacity="0.42" />
+          <rect x="152" y="302" width="128" height="18" rx="9" fill="var(--am-primary-dark)" opacity="0.32" />
+        </g>
+        <circle cx="348" cy="328" r="40" fill="var(--am-accent)" />
+      </g>
+    </svg>
+  </div>
+  <div class="sheet">
+    <p class="sheet__eyebrow">Your kitchen · your recipes</p>
+    <h1 class="sheet__title">Recipes <em>close to heart</em></h1>
+    <p class="sheet__subtitle">All your personal recipes, one tap away.</p>
+    <a routerLink="/home" class="sheet__cta" (click)="start()">Lets Cook!</a>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+@if (recipe) {
+  <div class="detail">
+    <div class="hero-wrap">
+      <div class="hero-img">
+        <img [src]="img()" [alt]="recipe.title" />
+      </div>
+      <div class="hero-overlay">
+        <a routerLink="/home" class="pill-btn" aria-label="Back">←</a>
+        <div class="hero-overlay__right">
+          <button type="button" class="pill-btn" (click)="share()" aria-label="Share">↗</button>
+          <button
+            type="button"
+            class="pill-btn"
+            [class.pill-btn--fav]="fav"
+            (click)="toggleFav()"
+            [attr.aria-pressed]="fav"
+            aria-label="Bookmark"
+          >
+            {{ fav ? '♥' : '♡' }}
+          </button>
+          <button type="button" class="pill-btn pill-btn--edit" (click)="edit()" aria-label="Edit recipe">✎</button>
+        </div>
+      </div>
+      <div class="dots" aria-hidden="true">
+        <span class="dots__dot dots__dot--active"></span>
+        <span class="dots__dot"></span>
+        <span class="dots__dot"></span>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet__title-row">
+        <h1 class="sheet__title">{{ recipe.title }}</h1>
+        <div class="rating-badge" aria-label="Rating">
+          <span class="rating-badge__star">★</span>
+          {{ recipe.rating.toFixed(1) }}
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="meta-item__icon" aria-hidden="true">🍽</span>
+          <span>{{ servingText() }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-item__icon" aria-hidden="true">⏱</span>
+          <span>{{ recipe.cookTimeMinutes }} mins</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-item__icon" aria-hidden="true">☰</span>
+          <span>{{ difficultyLabel() }}</span>
+        </div>
+      </div>
+
+      <p class="lead">{{ descriptionText() }}</p>
+
+      @if (recipe.tags.length > 0) {
+        <div class="tags">
+          @for (t of recipe.tags; track t) {
+            <span class="chip">{{ t }}</span>
+          }
+        </div>
+      }
+
+      <h2 class="block-title">Ingredients</h2>
+      <ul class="ing-list">
+        @for (parts of ingredientParts(); track $index) {
+          <li class="ing-item">
+            <span class="ing-thumb" aria-hidden="true"></span>
+            <span class="ing-name">{{ parts.name }}</span>
+            @if (parts.qty) {
+              <span class="ing-qty">{{ parts.qty }}</span>
+            }
+          </li>
+        }
+      </ul>
+
+      <h2 class="block-title" id="recipe-steps">How to make it</h2>
+      @for (step of recipe.steps; track $index) {
+        <div class="step">
+          <span class="step__num">{{ $index + 1 }}</span>
+          <p>{{ step }}</p>
+        </div>
+      }
+    </div>
+  </div>
+}

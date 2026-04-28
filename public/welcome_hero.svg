@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="60" x2="980" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7F2"/>
+      <stop offset="1" stop-color="#FFF0E8"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(188 118) rotate(46) scale(262 222)">
+      <stop stop-color="#FFB84D" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FFB84D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(824 668) rotate(-16) scale(290 182)">
+      <stop stop-color="#E85D35" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#E85D35" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="190%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2C2826" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="heroPhotoA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8EAD9"/>
+      <stop offset="1" stop-color="#EED3B4"/>
+    </linearGradient>
+    <linearGradient id="heroPhotoB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE6C6"/>
+      <stop offset="1" stop-color="#F9C488"/>
+    </linearGradient>
+    <linearGradient id="heroPhotoC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD7CA"/>
+      <stop offset="1" stop-color="#FFB296"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="768" fill="url(#bg)"/>
+  <circle cx="115" cy="92" r="185" fill="#35C48E" fill-opacity="0.9"/>
+  <circle cx="948" cy="688" r="182" fill="#47D8A0" fill-opacity="0.88"/>
+  <ellipse cx="250" cy="180" rx="220" ry="152" fill="url(#glowA)"/>
+  <ellipse cx="788" cy="610" rx="252" ry="152" fill="url(#glowB)"/>
+
+  <!-- Left card -->
+  <g transform="translate(160 228) rotate(-14)" filter="url(#cardShadow)">
+    <rect width="246" height="402" rx="22" fill="#FFFFFF"/>
+    <rect x="18" y="18" width="210" height="228" rx="18" fill="url(#heroPhotoA)"/>
+    <circle cx="68" cy="84" r="36" fill="#E85D35"/>
+    <circle cx="128" cy="112" r="26" fill="#35C48E"/>
+    <circle cx="170" cy="74" r="20" fill="#FFB84D"/>
+    <rect x="20" y="268" width="168" height="14" rx="7" fill="#212121"/>
+    <rect x="20" y="288" width="150" height="10" rx="5" fill="#616161" fill-opacity="0.8"/>
+    <rect x="20" y="305" width="124" height="10" rx="5" fill="#616161" fill-opacity="0.65"/>
+    <rect x="20" y="332" width="122" height="42" rx="21" fill="#35C48E"/>
+    <rect x="52" y="348" width="60" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+
+  <!-- Middle card -->
+  <g transform="translate(410 196) rotate(-8)" filter="url(#cardShadow)">
+    <rect width="256" height="446" rx="24" fill="#FFFFFF"/>
+    <rect x="20" y="20" width="216" height="14" rx="7" fill="#616161" fill-opacity="0.22"/>
+    <rect x="20" y="48" width="148" height="16" rx="8" fill="#212121"/>
+    <rect x="20" y="72" width="138" height="16" rx="8" fill="#212121"/>
+    <rect x="20" y="110" width="216" height="136" rx="18" fill="url(#heroPhotoB)"/>
+    <circle cx="82" cy="174" r="34" fill="#E85D35"/>
+    <circle cx="142" cy="152" r="24" fill="#35C48E"/>
+    <circle cx="176" cy="188" r="22" fill="#FFB84D"/>
+    <rect x="20" y="266" width="154" height="11" rx="5.5" fill="#212121"/>
+    <rect x="20" y="286" width="126" height="9" rx="4.5" fill="#616161" fill-opacity="0.75"/>
+    <rect x="20" y="310" width="216" height="64" rx="14" fill="#FFF7F2"/>
+    <rect x="32" y="326" width="144" height="10" rx="5" fill="#212121"/>
+    <rect x="32" y="344" width="104" height="8" rx="4" fill="#616161" fill-opacity="0.72"/>
+    <rect x="20" y="388" width="216" height="38" rx="12" fill="#FFF7F2"/>
+  </g>
+
+  <!-- Right card -->
+  <g transform="translate(674 164) rotate(10)" filter="url(#cardShadow)">
+    <rect width="226" height="432" rx="22" fill="#FFFFFF"/>
+    <rect x="16" y="18" width="194" height="122" rx="16" fill="url(#heroPhotoC)"/>
+    <circle cx="62" cy="72" r="28" fill="#35C48E"/>
+    <circle cx="112" cy="88" r="22" fill="#E85D35"/>
+    <circle cx="152" cy="58" r="17" fill="#FFB84D"/>
+    <rect x="16" y="158" width="148" height="11" rx="5.5" fill="#212121"/>
+    <rect x="16" y="178" width="110" height="9" rx="4.5" fill="#616161" fill-opacity="0.75"/>
+    <rect x="16" y="206" width="194" height="10" rx="5" fill="#E85D35" fill-opacity="0.16"/>
+    <rect x="16" y="226" width="194" height="10" rx="5" fill="#E85D35" fill-opacity="0.16"/>
+    <rect x="16" y="246" width="194" height="10" rx="5" fill="#E85D35" fill-opacity="0.16"/>
+    <rect x="16" y="286" width="194" height="130" rx="14" fill="#FFF7F2"/>
+    <circle cx="34" cy="312" r="4" fill="#35C48E"/>
+    <circle cx="34" cy="338" r="4" fill="#35C48E"/>
+    <circle cx="34" cy="364" r="4" fill="#35C48E"/>
+    <rect x="44" y="308" width="144" height="8" rx="4" fill="#616161" fill-opacity="0.82"/>
+    <rect x="44" y="334" width="126" height="8" rx="4" fill="#616161" fill-opacity="0.82"/>
+    <rect x="44" y="360" width="138" height="8" rx="4" fill="#616161" fill-opacity="0.82"/>
+  </g>
+
+  <!-- Decorative rings -->
+  <g opacity="0.55" stroke="#35C48E" stroke-width="4">
+    <rect x="58" y="646" width="32" height="32" rx="10"/>
+    <rect x="80" y="664" width="32" height="32" rx="10"/>
+    <rect x="934" y="56" width="32" height="32" rx="10"/>
+    <rect x="956" y="74" width="32" height="32" rx="10"/>
+  </g>
+</svg>
