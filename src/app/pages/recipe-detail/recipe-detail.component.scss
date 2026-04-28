@@ -55,7 +55,6 @@
   border: none;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 4px 16px rgba(44, 40, 38, 0.12);
-  font-size: 1.1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -70,6 +69,18 @@
 
   &--edit {
     color: #111;
+  }
+}
+
+.pill-btn__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+
+  &--heart {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -166,7 +177,17 @@
 }
 
 .meta-item__icon {
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--am-muted);
+}
+
+.meta-item__svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  display: block;
 }
 
 .lead {

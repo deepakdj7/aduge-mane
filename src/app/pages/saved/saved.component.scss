@@ -110,7 +110,7 @@
 .feat-card__title {
   margin: 0 0 6px;
   font-family: var(--am-font);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.25;
   display: -webkit-box;
@@ -195,10 +195,16 @@
 }
 
 .empty__icon {
-  font-size: 3rem;
   display: block;
   margin-bottom: 12px;
   color: var(--am-muted);
+}
+
+.empty__icon-svg {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto;
+  display: block;
 }
 
 .empty__title {

@@ -17,7 +17,7 @@
   right: 0;
   bottom: 0;
   z-index: 50;
-  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
+  //padding: 0 12px calc(10px + env(safe-area-inset-bottom));
   pointer-events: none;
 }
 
@@ -28,9 +28,9 @@
   justify-content: space-between;
   max-width: 560px;
   margin: 0 auto;
-  padding: 12px 8px 10px;
+  padding: 12px 4px 6px;
   background: var(--am-surface);
-  border-radius: 28px 28px 20px 20px;
+  border-radius: 28px 28px 0px 0px;
   box-shadow:
     0 -4px 32px rgba(44, 40, 38, 0.08),
     0 8px 40px rgba(44, 40, 38, 0.06);

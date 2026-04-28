@@ -12,7 +12,7 @@
     </label>
 
     <label>
-      Template (Recipe Book)
+      Category
       <select name="recipeKind" [(ngModel)]="recipeKind">
         @for (k of kinds; track k) {
           <option [value]="k">{{ k }}</option>
@@ -34,10 +34,10 @@
       <input name="tags" [(ngModel)]="tagsStr" placeholder="Traditional, Festival" />
     </label>
 
-    <label>
-      Serving (one line)
-      <input name="yield" [(ngModel)]="yieldText" placeholder="Serving: ~35 pieces" />
-    </label>
+    <!-- <label> -->
+      <!-- Serving (one line) -->
+      <!-- <input name="yield" [(ngModel)]="yieldText" placeholder="Serving: ~35 pieces" /> -->
+    <!-- </label> -->
 
     <label>
       Tips (optional)
@@ -49,10 +49,10 @@
       <input name="imageUrl" [(ngModel)]="imageUrl" type="url" />
     </label>
 
-    <label>
-      Bundled image path (optional)
-      <input name="imageAsset" [(ngModel)]="imageAsset" placeholder="recipes/photo.png" />
-    </label>
+    <!-- <label> -->
+      <!-- Bundled image path (optional) -->
+      <!-- <input name="imageAsset" [(ngModel)]="imageAsset" placeholder="recipes/photo.png" /> -->
+    <!-- </label> -->
 
     <label>
       Time (min)
